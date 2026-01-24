@@ -17,7 +17,6 @@ const PROD_URLS = {
   backoffice: 'https://admin.whook.town',
   sse: 'https://ws.whook.town',
   subscription: 'https://subscription.whook.town',
-  audioStream: 'https://stream.whook.town',
 } as const;
 
 /** Development URLs */
@@ -29,7 +28,6 @@ const DEV_URLS = {
   backoffice: 'https://admin.dev.whook.town',
   sse: 'https://ws.dev.whook.town',
   subscription: 'https://subscription.dev.whook.town',
-  audioStream: 'https://stream.dev.whook.town',
 } as const;
 
 /**
@@ -59,7 +57,6 @@ export interface WhooktownConfig {
     backoffice: string;
     sse: string;
     subscription: string;
-    audioStream: string;
   }>;
 }
 
@@ -82,7 +79,6 @@ export interface ResolvedConfig {
     backoffice: string;
     sse: string;
     subscription: string;
-    audioStream: string;
   };
 }
 
@@ -119,7 +115,6 @@ export function resolveConfig(config: WhooktownConfig = {}): ResolvedConfig {
       backoffice: config.urls?.backoffice ?? baseUrls.backoffice,
       sse: config.urls?.sse ?? baseUrls.sse,
       subscription: config.urls?.subscription ?? baseUrls.subscription,
-      audioStream: config.urls?.audioStream ?? baseUrls.audioStream,
     },
   };
 }
