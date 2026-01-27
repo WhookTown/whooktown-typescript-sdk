@@ -52,7 +52,6 @@ npx tsx main.ts
 | SSE/WebSocket | https://ws.whook.town |
 | Backoffice | https://admin.whook.town |
 | Subscription | https://subscription.whook.town |
-| Audio Stream | https://stream.whook.town |
 
 **Development URLs** (`WHOOKTOWN_ENV=DEV`):
 | Service | URL |
@@ -63,7 +62,6 @@ npx tsx main.ts
 | SSE/WebSocket | https://ws.dev.whook.town |
 | Backoffice | https://admin.dev.whook.town |
 | Subscription | https://subscription.dev.whook.town |
-| Audio Stream | https://stream.dev.whook.town |
 
 You can also set the environment programmatically:
 
@@ -228,24 +226,6 @@ await client.traffic.enable('layout-id');
 await client.traffic.disable('layout-id');
 ```
 
-### Audio Service
-
-```typescript
-import { Mood } from '@whooktown/sdk';
-
-// Play audio
-await client.audio.play('layout-id');
-
-// Set mood
-await client.audio.setMood('layout-id', Mood.Epic);
-
-// Set volume
-await client.audio.setVolume('layout-id', 80, 60);
-
-// Enable auto-mood
-await client.audio.enableAutoMood('layout-id');
-```
-
 ### Popup Service
 
 ```typescript
@@ -380,7 +360,6 @@ import type {
 
   // Control types
   TrafficState,
-  AudioState,
 
   // Workflow types
   Workflow,

@@ -177,28 +177,6 @@ export function createTrafficControlNode(
 }
 
 /**
- * Create an audio control node
- */
-export function createAudioControlNode(
-  id: string,
-  layoutId: string,
-  command: string,
-  mood: string,
-  musicVolume: number,
-  inputs: string[]
-): FlowNode {
-  return {
-    id,
-    operator: 'audio_control',
-    inputs,
-    layout_id: layoutId,
-    command,
-    mood,
-    music_volume: musicVolume,
-  };
-}
-
-/**
  * Create a camera control node
  */
 export function createCameraControlNode(

@@ -26,7 +26,6 @@ export {
   Speed,
   CameraMode,
   Orientation,
-  Mood,
   TokenType,
   BuildingType,
 } from './types/enums.js';
@@ -71,9 +70,6 @@ export type {
 // Types - Traffic
 export type { TrafficState, TrafficCommand } from './types/traffic.js';
 
-// Types - Audio
-export type { AudioState, AudioCommand } from './types/audio.js';
-
 // Types - Workflow
 export type {
   FlowNode,
@@ -96,7 +92,6 @@ export {
   createNotNode,
   createCompareNode,
   createTrafficControlNode,
-  createAudioControlNode,
   createCameraControlNode,
   createGroupControlNode,
   withLatch,

@@ -3,7 +3,6 @@ export { SensorsService } from './sensors.js';
 export { UIService, type SceneStateRequest } from './ui.js';
 export { CameraService } from './camera.js';
 export { TrafficService } from './traffic.js';
-export { AudioService } from './audio.js';
 export { PopupService, type PopupCommand } from './popup.js';
 export {
   GroupsService,
@@ -21,7 +20,6 @@ export {
   createNotNode,
   createCompareNode,
   createTrafficControlNode,
-  createAudioControlNode,
   createCameraControlNode,
   createGroupControlNode,
   withLatch,

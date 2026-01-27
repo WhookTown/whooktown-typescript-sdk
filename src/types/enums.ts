@@ -60,19 +60,6 @@ export const Orientation = {
 export type Orientation = (typeof Orientation)[keyof typeof Orientation];
 
 /**
- * Mood represents audio mood categories
- */
-export const Mood = {
-  Calm: 'calm',
-  Active: 'active',
-  Tension: 'tension',
-  Critical: 'critical',
-  Epic: 'epic',
-} as const;
-
-export type Mood = (typeof Mood)[keyof typeof Mood];
-
-/**
  * TokenType represents authentication token types
  */
 export const TokenType = {

@@ -17,9 +17,6 @@ export interface FlowNode {
   density?: number;
   speed?: string;
   enabled?: boolean;
-  command?: string;
-  mood?: string;
-  music_volume?: number;
   path_id?: string;
   action?: string;
   group_id?: string;

@@ -9,7 +9,6 @@ import { SensorsService } from './services/sensors.js';
 import { UIService } from './services/ui.js';
 import { CameraService } from './services/camera.js';
 import { TrafficService } from './services/traffic.js';
-import { AudioService } from './services/audio.js';
 import { PopupService } from './services/popup.js';
 import { GroupsService } from './services/groups.js';
 import { WorkflowService } from './services/workflow.js';
@@ -51,8 +50,6 @@ export class WhooktownClient {
   readonly camera: CameraService;
   /** Traffic control service */
   readonly traffic: TrafficService;
-  /** Audio control service */
-  readonly audio: AudioService;
   /** Popup/labels control service */
   readonly popup: PopupService;
   /** Asset groups management service */
@@ -97,7 +94,6 @@ export class WhooktownClient {
     this.ui = new UIService(this.httpClients.ui);
     this.camera = new CameraService(this.httpClients.ui);
     this.traffic = new TrafficService(this.httpClients.ui);
-    this.audio = new AudioService(this.httpClients.ui);
     this.popup = new PopupService(this.httpClients.ui);
     this.groups = new GroupsService(this.httpClients.ui);
     this.workflow = new WorkflowService(this.httpClients.workflow);
