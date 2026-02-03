@@ -1,6 +1,6 @@
 import type { HttpClient } from '../http.js';
-import type { SensorData } from '../types/sensor.js';
-import type { TrafficState } from '../types/traffic.js';
+import type { SensorData, SensorState } from '../types/sensor.js';
+import type { TrafficState, CameraState } from '../types/traffic.js';
 import type { CameraMode, Speed } from '../types/enums.js';
 
 /**
@@ -40,6 +40,13 @@ export class SensorsService {
   }
 
   /**
+   * Get the latest sensor states for all buildings
+   */
+  async getSensors(): Promise<SensorState[]> {
+    return this.http.get<SensorState[]>('/sensors');
+  }
+
+  /**
    * Set the camera mode for a layout via sensor endpoint
    */
   async setCameraMode(
@@ -60,8 +67,8 @@ export class SensorsService {
   /**
    * Get camera states for all layouts
    */
-  async getCameraStates(): Promise<Record<string, unknown>[]> {
-    return this.http.get<Record<string, unknown>[]>('/camera');
+  async getCameraStates(): Promise<CameraState[]> {
+    return this.http.get<CameraState[]>('/camera');
   }
 
   /**

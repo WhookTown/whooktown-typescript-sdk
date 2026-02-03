@@ -20,3 +20,15 @@ export interface TrafficCommand {
   speed?: Speed | string;
   enabled?: boolean;
 }
+
+/**
+ * CameraState represents a camera state from GET /camera
+ */
+export interface CameraState {
+  /** Layout UUID */
+  layout_id: string;
+  /** Camera mode: orbit, fps, flyover */
+  mode: string;
+  /** Flyover speed multiplier */
+  flyover_speed: number;
+}

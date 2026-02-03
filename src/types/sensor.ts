@@ -56,3 +56,15 @@ export interface SensorData {
   /** Extra fields for custom data */
   [key: string]: unknown;
 }
+
+/**
+ * SensorState represents a sensor's latest state from GET /sensors
+ */
+export interface SensorState {
+  /** Sensor UUID */
+  id: string;
+  /** Timestamp when data was received */
+  received_at: string;
+  /** The sensor data payload */
+  data: Record<string, unknown>;
+}

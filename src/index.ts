@@ -40,7 +40,7 @@ export type {
 } from './types/auth.js';
 
 // Types - Sensor
-export type { SensorData, Band } from './types/sensor.js';
+export type { SensorData, Band, SensorState } from './types/sensor.js';
 
 // Types - Layout
 export type {
@@ -68,7 +68,7 @@ export type {
 } from './types/camera.js';
 
 // Types - Traffic
-export type { TrafficState, TrafficCommand } from './types/traffic.js';
+export type { TrafficState, TrafficCommand, CameraState } from './types/traffic.js';
 
 // Types - Workflow
 export type {

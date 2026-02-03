@@ -47,6 +47,13 @@ export class UIService {
   }
 
   /**
+   * Get active layouts for the account
+   */
+  async getLayouts(): Promise<LayoutDB[]> {
+    return this.http.get<LayoutDB[]>('/ui/layouts');
+  }
+
+  /**
    * Get archived layouts
    */
   async getArchivedLayouts(): Promise<LayoutDB[]> {
