@@ -13,6 +13,7 @@ npm install @whooktown/sdk
 ```typescript
 import { WhooktownClient, Status } from '@whooktown/sdk';
 
+// Create client (uses PROD by default, set WHOOKTOWN_ENV=DEV for development)
 const client = new WhooktownClient({
   token: process.env.WHOOKTOWN_TOKEN,
 });
@@ -27,6 +28,54 @@ await client.sensors.send({
 
 ## Configuration
 
+### Environments (PROD / DEV)
+
+By default, the SDK connects to **production** servers (`whook.town`). To use development servers, set the `WHOOKTOWN_ENV` environment variable:
+
+```bash
+# Production (default)
+export WHOOKTOWN_TOKEN="your-token"
+npx tsx main.ts
+
+# Development
+export WHOOKTOWN_ENV=DEV
+export WHOOKTOWN_TOKEN="your-token"
+npx tsx main.ts
+```
+
+**Production URLs** (default):
+| Service | URL |
+|---------|-----|
+| Auth | https://auth.whook.town |
+| Sensors | https://sensors.whook.town |
+| API (UI/Workflow) | https://api.whook.town |
+| SSE/WebSocket | https://ws.whook.town |
+| Backoffice | https://admin.whook.town |
+| Subscription | https://subscription.whook.town |
+
+**Development URLs** (`WHOOKTOWN_ENV=DEV`):
+| Service | URL |
+|---------|-----|
+| Auth | https://auth.dev.whook.town |
+| Sensors | https://sensors.dev.whook.town |
+| API (UI/Workflow) | https://api.dev.whook.town |
+| SSE/WebSocket | https://ws.dev.whook.town |
+| Backoffice | https://admin.dev.whook.town |
+| Subscription | https://subscription.dev.whook.town |
+
+You can also set the environment programmatically:
+
+```typescript
+import { WhooktownClient, Environment } from '@whooktown/sdk';
+
+const client = new WhooktownClient({
+  token: 'your-token',
+  environment: Environment.Development, // Override WHOOKTOWN_ENV
+});
+```
+
+### Configuration Options
+
 ```typescript
 const client = new WhooktownClient({
   // Authentication token
@@ -34,6 +83,9 @@ const client = new WhooktownClient({
 
   // Admin secret for backoffice API (X-Admin-Token header)
   adminSecret: 'your-admin-secret',
+
+  // Environment (PROD or DEV) - overrides WHOOKTOWN_ENV
+  environment: Environment.Production,
 
   // Request timeout in milliseconds (default: 30000)
   timeout: 30000,

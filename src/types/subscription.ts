@@ -27,7 +27,7 @@ export interface Plan {
 }
 
 /**
- * QuotaInfo represents account quota information
+ * QuotaInfo represents account quota information (from ui-endpoint)
  */
 export interface QuotaInfo {
   plan: string;
@@ -40,4 +40,43 @@ export interface QuotaInfo {
   assets_per_layout: {
     max: number;
   };
+}
+
+/**
+ * SubscriptionWithPlan combines subscription with plan details
+ */
+export interface SubscriptionWithPlan extends Subscription {
+  plan?: Plan;
+}
+
+/**
+ * QuotaUsage represents usage vs limits for a resource
+ */
+export interface QuotaUsage {
+  used: number;
+  max: number;
+}
+
+/**
+ * SubscriptionUsage represents resource usage from the subscription service
+ */
+export interface SubscriptionUsage {
+  plan: string;
+  status: string;
+  layouts: QuotaUsage;
+  assets: QuotaUsage;
+}
+
+/**
+ * CheckoutResponse represents the Stripe checkout session URL
+ */
+export interface CheckoutResponse {
+  checkout_url: string;
+}
+
+/**
+ * PortalResponse represents the Stripe billing portal URL
+ */
+export interface PortalResponse {
+  portal_url: string;
 }

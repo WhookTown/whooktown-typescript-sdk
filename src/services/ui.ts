@@ -83,4 +83,18 @@ export class UIService {
   ): Promise<void> {
     await this.http.post<void>(`/ui/scene/${sceneId}/state`, request);
   }
+
+  /**
+   * Trigger a visual identification effect (fireworks) on a specific scene
+   */
+  async identifyScene(sceneId: string): Promise<void> {
+    await this.http.post<void>(`/ui/scene/${sceneId}/identify`, null);
+  }
+
+  /**
+   * Health check for the UI endpoint
+   */
+  async health(): Promise<{ status: string }> {
+    return this.http.get<{ status: string }>('/ui/_health');
+  }
 }

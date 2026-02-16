@@ -11,6 +11,15 @@ export interface PopupCommand {
 }
 
 /**
+ * PopupPosition represents a saved popup position offset
+ */
+export interface PopupPosition {
+  building_id: string;
+  offset_x: number;
+  offset_y: number;
+}
+
+/**
  * PopupService provides popup/labels control functionality
  */
 export class PopupService {
@@ -86,5 +95,29 @@ export class PopupService {
       command: 'close_all',
       layout_id: layoutId,
     });
+  }
+
+  /**
+   * Save a popup position offset (for dragged popups)
+   */
+  async savePosition(
+    layoutId: string,
+    buildingId: string,
+    offsetX: number,
+    offsetY: number
+  ): Promise<void> {
+    await this.http.post<void>('/ui/popup/position', {
+      layout_id: layoutId,
+      building_id: buildingId,
+      offset_x: offsetX,
+      offset_y: offsetY,
+    });
+  }
+
+  /**
+   * Get saved popup positions for a layout
+   */
+  async getPositions(layoutId: string): Promise<PopupPosition[]> {
+    return this.http.get<PopupPosition[]>(`/ui/popup/positions/${layoutId}`);
   }
 }

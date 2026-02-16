@@ -4,6 +4,11 @@ import type {
   SignupRequest,
   LoginRequest,
   CreateTokenRequest,
+  ValidationStatus,
+  LoginWithTokenRequest,
+  ExchangeCreateRequest,
+  ExchangeCreateResponse,
+  ExchangeRedeemRequest,
 } from '../types/auth.js';
 
 /**
@@ -82,5 +87,33 @@ export class AuthService {
    */
   async deleteAccount(): Promise<void> {
     await this.http.delete('/account/delete');
+  }
+
+  /**
+   * Check validation status of a token (polling endpoint)
+   */
+  async checkValidationStatus(token: string): Promise<ValidationStatus> {
+    return this.http.get<ValidationStatus>(`/auth/check/validation/${token}`);
+  }
+
+  /**
+   * Login with an existing validated app token (sets session cookies)
+   */
+  async loginWithToken(request: LoginWithTokenRequest): Promise<Token> {
+    return this.http.post<Token>('/auth/login/token', request);
+  }
+
+  /**
+   * Create an exchange code for a token (used for cross-app authentication)
+   */
+  async exchangeCreate(request: ExchangeCreateRequest): Promise<ExchangeCreateResponse> {
+    return this.http.post<ExchangeCreateResponse>('/auth/exchange/create', request);
+  }
+
+  /**
+   * Redeem an exchange code to get a token
+   */
+  async exchangeRedeem(request: ExchangeRedeemRequest): Promise<Token> {
+    return this.http.post<Token>('/auth/exchange/redeem', request);
   }
 }

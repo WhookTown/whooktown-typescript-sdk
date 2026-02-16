@@ -3,7 +3,7 @@ export { SensorsService } from './sensors.js';
 export { UIService, type SceneStateRequest } from './ui.js';
 export { CameraService } from './camera.js';
 export { TrafficService } from './traffic.js';
-export { PopupService, type PopupCommand } from './popup.js';
+export { PopupService, type PopupCommand, type PopupPosition } from './popup.js';
 export {
   GroupsService,
   type CreateGroupRequest,
@@ -33,3 +33,4 @@ export {
   type UpdateAccountRequest,
   type CreateAccountTokenRequest,
 } from './backoffice.js';
+export { SubscriptionService } from './subscription.js';

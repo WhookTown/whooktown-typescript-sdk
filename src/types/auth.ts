@@ -56,3 +56,41 @@ export interface CreateTokenRequest {
   name?: string;
   type: TokenType | string;
 }
+
+/**
+ * ValidationStatus represents the validation state of a token
+ */
+export interface ValidationStatus {
+  validated: boolean;
+  expired: boolean;
+}
+
+/**
+ * LoginWithTokenRequest represents a login request using an existing app token
+ */
+export interface LoginWithTokenRequest {
+  token: string;
+  app_id?: string;
+}
+
+/**
+ * ExchangeCreateRequest represents a request to create an exchange code
+ */
+export interface ExchangeCreateRequest {
+  token: string;
+}
+
+/**
+ * ExchangeCreateResponse represents the response from creating an exchange code
+ */
+export interface ExchangeCreateResponse {
+  code: string;
+}
+
+/**
+ * ExchangeRedeemRequest represents a request to redeem an exchange code
+ */
+export interface ExchangeRedeemRequest {
+  code: string;
+  app_id?: string;
+}

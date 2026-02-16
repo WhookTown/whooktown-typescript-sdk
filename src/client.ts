@@ -13,6 +13,7 @@ import { PopupService } from './services/popup.js';
 import { GroupsService } from './services/groups.js';
 import { WorkflowService } from './services/workflow.js';
 import { BackofficeService } from './services/backoffice.js';
+import { SubscriptionService } from './services/subscription.js';
 
 /**
  * WhooktownClient is the main SDK client for interacting with Whooktown services
@@ -38,6 +39,7 @@ export class WhooktownClient {
     ui: HttpClient;
     workflow: HttpClient;
     backoffice: HttpClient;
+    subscription: HttpClient;
   };
 
   /** Authentication service */
@@ -58,6 +60,8 @@ export class WhooktownClient {
   readonly workflow: WorkflowService;
   /** Backoffice admin service */
   readonly backoffice: BackofficeService;
+  /** Subscription management service */
+  readonly subscription: SubscriptionService;
 
   /**
    * Create a new WhooktownClient
@@ -74,6 +78,7 @@ export class WhooktownClient {
       ui: new HttpClient(this.config.urls.ui, this.config),
       workflow: new HttpClient(this.config.urls.workflow, this.config),
       backoffice: new HttpClient(this.config.urls.backoffice, this.config),
+      subscription: new HttpClient(this.config.urls.subscription, this.config),
     };
 
     // Set authentication tokens
@@ -82,6 +87,7 @@ export class WhooktownClient {
       this.httpClients.sensor.setToken(this.config.token);
       this.httpClients.ui.setToken(this.config.token);
       this.httpClients.workflow.setToken(this.config.token);
+      this.httpClients.subscription.setToken(this.config.token);
     }
 
     if (this.config.adminSecret) {
@@ -98,6 +104,7 @@ export class WhooktownClient {
     this.groups = new GroupsService(this.httpClients.ui);
     this.workflow = new WorkflowService(this.httpClients.workflow);
     this.backoffice = new BackofficeService(this.httpClients.backoffice);
+    this.subscription = new SubscriptionService(this.httpClients.subscription);
   }
 
   /**
@@ -108,6 +115,7 @@ export class WhooktownClient {
     this.httpClients.sensor.setToken(token);
     this.httpClients.ui.setToken(token);
     this.httpClients.workflow.setToken(token);
+    this.httpClients.subscription.setToken(token);
   }
 
   /**
